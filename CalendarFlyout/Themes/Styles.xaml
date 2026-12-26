@@ -80,16 +80,18 @@
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Chrome" Property="Background" Value="{StaticResource HoverBrush}"/>
                         </Trigger>
-                        <DataTrigger Binding="{Binding (loc:DayCellState.State), RelativeSource={RelativeSource Self}}" Value="OtherMonth">
+                        <!-- ВАЖНО: внутри ControlTemplate.Triggers RelativeSource Self не
+                             резолвится — источник должен быть TemplatedParent (кнопка). -->
+                        <DataTrigger Binding="{Binding (loc:DayCellState.State), RelativeSource={RelativeSource TemplatedParent}}" Value="OtherMonth">
                             <Setter Property="Foreground" Value="{StaticResource TextDimBrush}"/>
                         </DataTrigger>
-                        <DataTrigger Binding="{Binding (loc:DayCellState.State), RelativeSource={RelativeSource Self}}" Value="Today">
+                        <DataTrigger Binding="{Binding (loc:DayCellState.State), RelativeSource={RelativeSource TemplatedParent}}" Value="Today">
                             <Setter Property="Foreground" Value="{StaticResource AccentBrush}"/>
                             <Setter Property="FontWeight" Value="Bold"/>
                             <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
                         </DataTrigger>
                         <!-- Объявлен после hover и Today: перекрывает их при наведении -->
-                        <DataTrigger Binding="{Binding (loc:DayCellState.State), RelativeSource={RelativeSource Self}}" Value="Selected">
+                        <DataTrigger Binding="{Binding (loc:DayCellState.State), RelativeSource={RelativeSource TemplatedParent}}" Value="Selected">
                             <Setter TargetName="Chrome" Property="Background" Value="{StaticResource AccentBrush}"/>
                             <Setter Property="Foreground" Value="White"/>
                             <Setter Property="FontWeight" Value="Bold"/>
