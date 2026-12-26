@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>CalendarFlyout</RootNamespace>
+    <AssemblyName>CalendarFlyout</AssemblyName>
+    <Version>0.1.0</Version>
+    <Description>Аналог Calendar Flyout: часы с секундами и flyout-календарь по клику.</Description>
+  </PropertyGroup>
+
+</Project>

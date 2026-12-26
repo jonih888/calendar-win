@@ -1,0 +1,86 @@
+<Window x:Class="CalendarFlyout.FlyoutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Календарь"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        SizeToContent="Height"
+        Width="340"
+        UseLayoutRounding="True">
+
+    <Grid Margin="12">
+        <Border CornerRadius="12"
+                Background="{StaticResource SurfaceBrush}"
+                BorderBrush="#3AFFFFFF"
+                BorderThickness="1">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="18" ShadowDepth="3" Direction="270" Opacity="0.55" Color="Black"/>
+            </Border.Effect>
+
+            <StackPanel Margin="16,14">
+                <!-- Заголовок: навигация по месяцам -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button x:Name="PrevButton" Grid.Column="0"
+                            Style="{StaticResource NavButton}"
+                            Content="&#x25C0;" ToolTip="Предыдущий месяц"
+                            Click="OnPrevMonth"/>
+
+                    <TextBlock x:Name="MonthTitle" Grid.Column="1"
+                               FontSize="15" FontWeight="SemiBold"
+                               Foreground="{StaticResource TextPrimaryBrush}"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                               Text="—"/>
+
+                    <Button x:Name="NextButton" Grid.Column="2"
+                            Style="{StaticResource NavButton}"
+                            Content="&#x25B6;" ToolTip="Следующий месяц"
+                            Click="OnNextMonth"/>
+
+                    <Button x:Name="TodayButton" Grid.Column="3"
+                            Style="{StaticResource SmallButton}"
+                            Content="Сегодня" Margin="6,0,0,0"
+                            Click="OnToday"/>
+                </Grid>
+
+                <!-- Дни недели -->
+                <UniformGrid Columns="7" Margin="0,12,0,4">
+                    <TextBlock Text="Пн" HorizontalAlignment="Center" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                    <TextBlock Text="Вт" HorizontalAlignment="Center" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                    <TextBlock Text="Ср" HorizontalAlignment="Center" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                    <TextBlock Text="Чт" HorizontalAlignment="Center" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                    <TextBlock Text="Пт" HorizontalAlignment="Center" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                    <TextBlock Text="Сб" HorizontalAlignment="Center" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                    <TextBlock Text="Вс" HorizontalAlignment="Center" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                </UniformGrid>
+
+                <!-- Сетка дней (заполняется кодом) -->
+                <UniformGrid x:Name="DaysGrid" Rows="6" Columns="7"/>
+
+                <!-- Выбранный день + заглушка событий -->
+                <Border Margin="0,12,0,0" BorderBrush="#22FFFFFF" BorderThickness="0,1,0,0" Padding="0,10,0,0">
+                    <StackPanel>
+                        <TextBlock x:Name="SelectedDateText"
+                                   FontSize="13" FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextPrimaryBrush}"
+                                   Text="—"/>
+                        <TextBlock Text="Событий пока нет"
+                                   FontSize="11"
+                                   Foreground="{StaticResource TextDimBrush}"
+                                   Margin="0,3,0,0"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
