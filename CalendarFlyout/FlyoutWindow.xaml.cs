@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 using System.Windows.Media.Animation;
 
 namespace CalendarFlyout;
@@ -140,6 +141,9 @@ public partial class FlyoutWindow : Window
         DaysGrid.Children.Clear();
         var today = DateTime.Today;
 
+        var accent = (Brush)FindResource("AccentBrush");
+        var dim = (Brush)FindResource("TextDimBrush");
+
         foreach (var cell in CalendarModel.BuildMonth(_displayed.Year, _displayed.Month))
         {
             var date = cell.Date;
@@ -151,15 +155,25 @@ public partial class FlyoutWindow : Window
                 VerticalAlignment = VerticalAlignment.Center,
             };
 
-            var state = DayCellState.State.Normal;
+            // Состояния задаём прямо в коде: DataTrigger'ы в ControlTemplate.Triggers
+            // надёжно не срабатывали (привязка attached-свойства не резолвилась).
             if (date == _selected)
-                state = DayCellState.State.Selected;
+            {
+                button.Background = accent;
+                button.Foreground = Brushes.White;
+                button.FontWeight = FontWeights.Bold;
+            }
             else if (date == today)
-                state = DayCellState.State.Today;
+            {
+                button.Foreground = accent;
+                button.FontWeight = FontWeights.Bold;
+                button.BorderBrush = accent;
+            }
             else if (!cell.IsCurrentMonth)
-                state = DayCellState.State.OtherMonth;
+            {
+                button.Foreground = dim;
+            }
 
-            DayCellState.SetState(button, state);
             button.Click += (_, _) => SelectDay(date);
             DaysGrid.Children.Add(button);
         }
