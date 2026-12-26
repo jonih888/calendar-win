@@ -51,13 +51,23 @@ public partial class ClockOverlay : Window
 
     public bool IsFlyoutOpen => _flyout is { IsVisible: true };
 
-    /// <summary>Размещает оверлей ровно поверх часов панели задач (в DIP-координатах).</summary>
+    /// <summary>
+    /// Сколько DIP правой части часов оставить uncovered: клик по свободному правому краю
+    /// проходит сквозь оверлей в панель задач и открывает родной центр уведомлений Windows.
+    /// </summary>
+    private const double NotifFreeRightDip = 20;
+
+    /// <summary>
+    /// Размещает оверлей поверх часов панели задач (в DIP-координатах), оставляя
+    /// правый край свободным для родного центра уведомлений.
+    /// </summary>
     public void SetRect(Rect dipRect)
     {
         Left = dipRect.Left;
         Top = dipRect.Top;
-        Width = dipRect.Width;
         Height = dipRect.Height;
+        // Кроем только левую часть часов; правый край остаётся кликабельным для Windows.
+        Width = Math.Max(8, dipRect.Width - NotifFreeRightDip);
     }
 
     internal void ToggleFlyout()
