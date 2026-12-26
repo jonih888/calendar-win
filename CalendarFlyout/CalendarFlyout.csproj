@@ -8,8 +8,13 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>CalendarFlyout</RootNamespace>
     <AssemblyName>CalendarFlyout</AssemblyName>
-    <Version>0.1.0</Version>
-    <Description>Аналог Calendar Flyout: часы с секундами и flyout-календарь по клику.</Description>
+    <Version>0.2.0</Version>
+    <Description>Аналог Calendar Flyout: flyout-календарь по клику на часы панели задач.</Description>
+    <ApplicationIcon>Assets\calendar.ico</ApplicationIcon>
   </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\calendar.ico" />
+  </ItemGroup>
 
 </Project>

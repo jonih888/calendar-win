@@ -15,7 +15,9 @@ public partial class FlyoutWindow : Window
 
     private DateTime _displayed; // первый день отображаемого месяца
     private DateTime _selected;
-    private ClockWidget? _anchor;
+    private double _anchorRight;
+    private double _anchorBottom;
+    private DateTime _hiddenAt = DateTime.MinValue;
     private bool _pendingPosition;
 
     public FlyoutWindow()
@@ -27,17 +29,25 @@ public partial class FlyoutWindow : Window
 
         Deactivated += (_, _) =>
         {
-            ClockWidget.NoteFlyoutHidden();
+            _hiddenAt = DateTime.Now;
             Hide();
         };
 
         PreviewKeyDown += OnPreviewKeyDown;
     }
 
-    /// <summary>Показывает flyout непосредственно над якорным виджетом часов.</summary>
-    public void ShowAt(ClockWidget anchor)
+    /// <summary>Flyout только что скрыли по потере фокуса (защита от гонки toggle).</summary>
+    internal bool RecentlyHidden => (DateTime.Now - _hiddenAt).TotalMilliseconds < 350;
+
+    /// <summary>
+    /// Показывает flyout непосредственно над точкой якоря: правый нижний угол панели
+    /// выравнивается по (<paramref name="anchorRight"/>, <paramref name="anchorBottom"/>),
+    /// например по правому нижнему углу часов панели задач.
+    /// </summary>
+    public void ShowAt(double anchorRight, double anchorBottom)
     {
-        _anchor = anchor;
+        _anchorRight = anchorRight;
+        _anchorBottom = anchorBottom;
         _pendingPosition = true;
         Opacity = 0; // до точной позиции — невидим, чтобы не было «вспышки»
 
@@ -47,9 +57,9 @@ public partial class FlyoutWindow : Window
         var wa = SystemParameters.WorkArea;
 
         // Приблизительная позиция до первого рендера; точная — в OnContentRendered.
-        Top = Math.Clamp(anchor.Top - 420, wa.Top + 8, Math.Max(wa.Top + 8, wa.Bottom - 8));
+        Top = Math.Clamp(anchorBottom - 420, wa.Top + 8, Math.Max(wa.Top + 8, wa.Bottom - 8));
         Left = Math.Clamp(
-            anchor.Left + anchor.ActualWidth - Width + ShadowPad,
+            anchorRight - Width + ShadowPad,
             wa.Left + 8,
             Math.Max(wa.Left + 8, wa.Right - Width - 8));
 
@@ -60,7 +70,7 @@ public partial class FlyoutWindow : Window
     protected override void OnContentRendered(EventArgs e)
     {
         base.OnContentRendered(e);
-        if (!_pendingPosition || _anchor is null)
+        if (!_pendingPosition)
             return;
         _pendingPosition = false;
 
@@ -68,13 +78,13 @@ public partial class FlyoutWindow : Window
         double h = ActualHeight;
         double w = ActualWidth;
 
-        // Низ панели — на 8 px выше верха виджета.
-        double top = _anchor.Top - 8 - h + ShadowPad;
+        // Низ панели — на 8 px выше якоря (верха часов панели задач).
+        double top = _anchorBottom - 8 - h + ShadowPad;
         if (top < wa.Top + 8)
-            top = Math.Min(_anchor.Top + _anchor.ActualHeight + 8, wa.Bottom - h - 8); // нет места сверху — показываем снизу
+            top = Math.Min(_anchorBottom + 8, wa.Bottom - h - 8); // нет места сверху — показываем снизу
 
-        // Правый край панели — по правому краю виджета.
-        double left = _anchor.Left + _anchor.ActualWidth - w + ShadowPad;
+        // Правый край панели — по правому краю якоря.
+        double left = _anchorRight - w + ShadowPad;
         left = Math.Clamp(left, wa.Left + 8, Math.Max(wa.Left + 8, wa.Right - w - 8));
 
         Left = left;
@@ -88,6 +98,7 @@ public partial class FlyoutWindow : Window
     {
         if (e.Key == Key.Escape)
         {
+            _hiddenAt = DateTime.Now;
             Hide();
             e.Handled = true;
         }
