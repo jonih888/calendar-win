@@ -20,22 +20,28 @@
 - Русскоязычный интерфейс, не зависящий от региональных настроек системы
 - Одновременно выполняется только одна копия приложения
 
-## Требования
+## Установка
 
-- Windows 10 или 11
-- [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) —
-  для запуска готовой сборки
-- .NET 8 SDK — только для сборки из исходников
+1. Скачайте последний релиз: [github.com/jonih888/calendar-win/releases/latest](https://github.com/jonih888/calendar-win/releases/latest)
+2. Распакуйте `CalendarFlyout-win-x64.zip` в удобную папку
+3. Запустите `CalendarFlyout.exe` — **.NET устанавливать не нужно**: сборка
+   самодостаточная, .NET Runtime уже внутри
 
-## Сборка и запуск
+У приложения нет главного окна: после запуска оно работает в фоновом режиме
+и размещает значок в системном трее.
+
+## Сборка из исходников
+
+Релизные сборки создаются автоматически (GitHub Actions) при пуше тега вида `v*`;
+файл `.github/workflows/release.yml` публикует ZIP-архив в раздел Releases.
+
+Для сборки вручную нужны Windows 10/11 и
+[.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0):
 
 ```powershell
 dotnet build CalendarFlyout\CalendarFlyout.csproj -c Release
 CalendarFlyout\bin\Release\net8.0-windows\CalendarFlyout.exe
 ```
-
-У приложения нет главного окна: после запуска оно работает в фоновом режиме
-и размещает значок в системном трее.
 
 ## Автозапуск вместе с системой
 
